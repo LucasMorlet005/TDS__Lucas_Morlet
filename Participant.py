@@ -1,8 +1,9 @@
 class Participant :
-    def __init__(self, id, nom, categorie, nbTournoi=0, victoire=0, defaite=0, nulle=0, pointsPour=0, pointsContre=0):
+    def __init__(self, id, nom, categorie,equipe, nbTournoi=0, victoire=0, defaite=0, nulle=0, pointsPour=0, pointsContre=0):
         self.id = id
         self.nom = nom
         self.categorie = categorie
+        self.equipe = equipe
 
         self.nbTournoi = nbTournoi
         self.fiche = [victoire, defaite, nulle] #victoire, défaite, égalité

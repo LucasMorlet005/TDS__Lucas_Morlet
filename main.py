@@ -55,6 +55,7 @@ class MainApp(ctk.CTk):
                 "id": p.id,
                 "nom": p.nom,
                 "categorie": p.categorie,
+                "equipe": "" ,
                 "nbTournoi": p.nbTournoi,
                 "victoire": p.fiche[0],
                 "defaite": p.fiche[1],

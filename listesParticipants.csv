@@ -1,48 +1,73 @@
-id,nom,categorie,nbTournoi,victoire,defaite,nulle,pointsPour,pointsContre
-1,Martin Tremblay,Hockey,12,8,3,1,42,28
-2,Sophie Gagnon,Soccer,5,3,2,0,14,11
-3,Alexandre Roy,Basketball,20,15,4,1,130,95
-4,Julie Côté,Tennis,8,4,3,1,32,29
-5,Thomas Bouchard,Volleyball,3,1,2,0,8,12
-6,Émilie Gauthier,Hockey,15,10,4,1,55,38
-7,David Morin,Soccer,25,18,5,2,68,42
-8,Camille Lavoie,Basketball,6,4,1,1,45,30
-9,Nicolas Fortin,Tennis,10,6,3,1,38,31
-10,Isabelle Gagné,Volleyball,18,11,6,1,50,44
-11,Antoine Pelletier,Hockey,4,2,2,0,12,15
-12,Laura Bélanger,Soccer,14,9,4,1,39,27
-13,Gabriel Lévesque,Basketball,22,14,6,2,142,110
-14,Sarah Lévesque,Tennis,2,0,2,0,5,12
-15,Maxime Girard,Volleyball,11,7,3,1,33,26
-16,Océane Simard,Hockey,16,12,3,1,60,40
-17,Felix Caron,Soccer,7,5,2,0,21,14
-18,Chloé Beaudoin,Basketball,9,5,4,0,65,62
-19,Mathieu St-Pierre,Tennis,30,22,6,2,105,70
-20,Lea Cloutier,Volleyball,5,2,2,1,15,16
-21,Hugo Nadeau,Hockey,13,8,5,0,44,39
-22,Maya Poirier,Soccer,19,13,5,1,52,36
-23,Samuel Martel,Basketball,3,1,1,1,22,20
-24,Audrey Lapointe,Tennis,17,11,5,1,72,55
-25,William Thibault,Volleyball,21,16,4,1,64,45
-26,Empereur005,Dice Throne,0,5,1,0,1808,414
-27,Flix28,Dice Throne,0,1,4,0,17,1807
-28,AngryForApple,Dice Throne,0,0,0,0,0,0
-29,Kimura,Dice Throne,0,0,0,0,0,0
-30,Lucas,Dice Throne,0,0,1,0,4,5
-31,FLOUFILOUNICHOU,Dice Throne,0,0,0,0,0,0
-32,FIl,Dice throne,2,0,2,2,5,65
-33,luc,Dice throne,2,5,0,1,18076,2005
-34,loic,Dice throne,1,0,2,1,1999,2500
-35,nathan,Dice throne,1,1,2,0,500,16000
-36,file,Dice Throne,0,0,2,0,10,403
-37,file2,Dice Throne,0,2,0,0,800,10
-38,1,Dice Throne,2,1,1,4,62,20
-39,2,Dice Throne,0,2,0,0,30,6
-40,3,Dice Throne,0,0,2,0,6,30
-41,4,Dice Throne,2,1,1,4,27,62
-42,5,Dice Throne,2,2,0,4,30,13
-43,6,Dice Throne,2,0,2,4,21,45
-44,Saponnine,Dice Throne,0,0,0,0,0,0
-45,caca,Dice Throne,0,0,0,0,0,0
-46,saponnine 2,Dice throne,1,1,1,1,26,46
-47,kimura 2,Dice throne,1,1,1,1,45,35
+id,nom,categorie,equipe,nbTournoi,victoire,victoireEquipe,defaite,nulle,pointsPour,pointsContre
+1,Martin Tremblay,Hockey,AucuneEquipe,3,2,0,0,8,5,2
+2,Sophie Gagnon,Soccer,TESTSOCCER,2,1,0,0,4,4,3
+3,Alexandre Roy,Basketball,TEST1,4,3,0,0,22,15,12
+4,Julie Côté,Tennis,TEST2,3,1,0,0,12,16,0
+5,Thomas Bouchard,Volleyball,AucuneEquipe 1,2,0,0,0,2,6,7
+6,Émilie Gauthier,Hockey,AucuneEquipe,4,3,0,1,14,7,6
+7,David Morin,Soccer,TESTSOCCER,3,2,0,1,9,4,4
+8,Camille Lavoie,Basketball,TEST1,4,2,0,0,18,17,6
+9,Nicolas Fortin,Tennis,TEST2,2,0,0,0,3,10,7
+10,Isabelle Gagné,Volleyball,AucuneEquipe 1,3,1,0,0,8,11,3
+11,Antoine Pelletier,Hockey,AucuneEquipe,3,2,0,0,10,8,2
+12,Laura Bélanger,Soccer,TESTSOCCER,4,3,0,0,11,6,4
+13,Gabriel Lévesque,Basketball,AucuneEquipe,4,4,0,0,25,12,5
+14,Sarah Lévesque,Tennis,TEST2,2,1,0,0,7,8,5
+15,Maxime Girard,Volleyball,AucuneEquipe 1,3,0,0,0,4,12,4
+16,Océane Simard,Hockey,AucuneEquipe,4,2,0,0,12,12,3
+17,Felix Caron,Soccer,TESTSOCCER,3,1,0,1,6,6,1
+18,Chloé Beaudoin,Basketball,AucuneEquipe,4,3,0,0,20,14,2
+19,Mathieu St-Pierre,Tennis,TEST2,2,2,0,0,8,2,2
+20,Lea Cloutier,Volleyball,AucuneEquipe 1,3,2,0,0,9,7,4
+21,Hugo Nadeau,Hockey,AucuneEquipe,3,1,0,0,7,10,5
+22,Maya Poirier,Soccer,TESTSOCCER,4,2,0,1,8,6,3
+23,Samuel Martel,Basketball,AucuneEquipe,4,1,0,0,13,19,2
+24,Audrey Lapointe,Tennis,TEST2,4,3,0,1,11,69,101
+25,William Thibault,Volleyball,AucuneEquipe 1,2,1,0,0,5,5,0
+26,joueurBAsket1,Basketball,TEST1,0,0,0,0,0,0,0
+27,joueurBasket2,Basketball,TEST1,0,0,0,0,0,0,0
+28,joueurBasket3,Basketball,TEST1,0,0,0,0,0,0,0
+29,soccer1,Tennis,TEST2,1,0,0,2,0,13,31
+30,soccer2,Tennis,TEST2,1,2,0,0,0,50,8
+31,soccer3,Tennis,TEST2,1,1,0,1,0,28,35
+32,soccer4,Tennis,TEST2,1,1,0,1,0,33,55
+33,soccer5,Tennis,TEST2,1,0,0,2,0,5,53
+34,soccer6,Tennis,TEST2,1,2,0,0,0,120,30
+35,soccer7,Tennis,TEST2,1,1,0,1,0,16,13
+36,1,Hockey,AucuneEquipe,0,0,0,0,0,0,0
+37,45!,Volleyball,AucuneEquipe,0,0,0,0,0,0,0
+38,test6,categorie test,test1,1,1,2,2,0,47,44
+39,test7,categorie test,test1,1,0,2,3,0,37,50
+40,wwwwwwwwwwwwww,categorie test,WWWWWWWWWWWWWWW,1,1,1,2,0,10,31
+41,wwwwwwwwwwwwwww,categorie test,WWWWWWWWWWWWWWW,1,2,1,1,0,49,44
+42,wwwwwwrwwwwwwwww,categorie test,WWWWWWWWWWWWWWW,1,2,1,1,0,7,28
+43,wwwwwwwwwwwrrewwwwww,categorie test,WWWWWWWWWWWWWWW,1,3,1,0,0,112,46
+44,wwwwwwwwww,categorie test,WWWWWWWWWWWWWWW,0,0,1,0,0,0,0
+45,wwwwwwwwwwww,categorie test,WWWWWWWWWWWWWWW,0,0,1,0,0,0,0
+46,wwwwwwwwwwwewww,categorie test,WWWWWWWWWWWWWWW,0,0,1,0,0,0,0
+47,qqqqqqqqqqqqqq,categorie test,WWWWWWWWWWWWWWW,1,1,1,2,0,34,64
+48,wwwwwwwwwwwww,categorie test,WWWWWWWWWWWWWWW,1,2,1,1,0,21,10
+49,uuuuuuuuuuuuuuuuuu,categorie test,WWWWWWWWWWWWWWW,0,0,1,0,0,0,0
+50,ert,categorie test,AucuneEquipe,0,0,0,0,0,0,0
+51,mmmmmmmmmmmmmmmmmmmq,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,1,0,1,0,18,15
+52,mmmmmmmmmmmmmmmmmmmw,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,2,0,0,0,25,8
+53,mmmmmmmmmmmmmmmmmmme,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,2,0,0,0,10,3
+54,mmmmmmmmmmmmmmmmmmmr,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,0,0,2,0,3,11
+55,mmmmmmmmmmmmmmmmmmmt,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,0,0,1,1,12,24
+56,mmmmmmmmmmmmmmmmmmmy,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,1,0,1,0,10,4
+57,mmmmmmmmmmmmmmmmmmmu,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,1,0,1,0,18,21
+58,mmmmmmmmmmmmmmmmmmu,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,1,0,1,0,6,11
+59,mmmmmmmmmmmmmmmmmmmo,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,1,0,2,0,10,17
+60,mmmmmmmmmmmmmmmmmmmp,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,0,0,1,1,14,15
+61,mmmmmmmmmmmmmmmmmmma,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,1,0,0,0,6,2
+62,mmmmmmmmmmmmmmmmmmmd,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,1,0,0,0,8,5
+63,mmmmmmmmmmmmmmmmmmmg,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,0,0,1,0,2,6
+64,mmmmmmmmmmmmmmmmmmmj,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,0,0,1,0,5,8
+65,mmmmmmmmmmmmmmmmmmmk,mmmmmmmmmmmmmmmmmmmm,mmmmmmmmmmmmmmmmmmmm,0,1,0,0,0,7,4
+66,test 20,Categorie test 2,AucuneEquipe,0,0,0,0,0,0,0
+67,Test 21,categorie test,AucuneEquipe,0,0,0,0,0,0,0
+68,Test 3,categorie test 2,AucuneEquipe,0,0,0,0,0,0,0
+69,Test 22,Dice throne,Les boys,0,0,0,0,0,0,0
+70,Test 23,Dice throne,Les boys,0,0,0,0,0,0,0
+71,test 24,Dice throne,Les boys,0,0,0,0,0,0,0
+72,Test 25,Dice throne,Les boys,0,0,0,0,0,0,0

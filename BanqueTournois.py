@@ -6,7 +6,7 @@ import pandas as pd
 class BanqueTournois:
 
     # Colonnes utilisees dans les deux fichiers CSV
-    COL_T = ["id", "nom", "categorie", "nbRondes", "participants" , "enCours"]
+    COL_T = ["id", "nom", "categorie", "nbRondes", "participants" , "enCours","typeParticipant"]
     COL_M = ["tournoi_id", "ronde", "a", "b","resultat", "points_a", "points_b"]
 
     # Initialiser la banque et charger les tournois existants
@@ -49,7 +49,8 @@ class BanqueTournois:
                 "nbRondes": int(ligne["nbRondes"]),
                 "participants": participants,
                 "rondes": [], 
-                "enCours": ligne["enCours"] == "True"
+                "enCours": ligne["enCours"] == "True",
+                "typeParticipant": ligne["typeParticipant"]
             }
 
             # Recuperer les matchs appartenant a ce tournoi
@@ -94,7 +95,9 @@ class BanqueTournois:
                 "participants": ";".join(
                     map(str, tournoi["participants"])
                 ),
-                "enCours": tournoi["enCours"]
+                "enCours": tournoi["enCours"],
+                "typeParticipant" : tournoi["typeParticipant"]
+
             })
 
             # Enregistrer chaque match avec son numero de ronde
@@ -119,7 +122,7 @@ class BanqueTournois:
         ).to_csv(self.fichier_matchs, index=False)
 
     # Creer et enregistrer un nouveau tournoi
-    def enregistrer(self, nom, categorie, participants, nbRondes=3):
+    def enregistrer(self, nom, categorie, participants, typeParticipant, nbRondes=3):
         nom = nom.strip()
         categorie = categorie.strip()
         participants = [int(p) for p in participants]
@@ -152,7 +155,8 @@ class BanqueTournois:
             "participants": participants,
             "nbRondes": nbRondes,
             "rondes": [],
-            "enCours" : True
+            "enCours" : True,
+            "typeParticipant" : typeParticipant
         }
 
         self.tournois.append(tournoi)

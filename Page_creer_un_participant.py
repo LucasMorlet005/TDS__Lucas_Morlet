@@ -98,13 +98,19 @@ class page_creer_participant(ctk.CTkFrame):
                 for participant in self.controlleur.mes_participants.banqueParticipant:
                         self.liste_noms.append(participant.nom)
 
-
+                if len(self.nom) >20:
+                        messagebox.showerror("erreur","Votre nom doit faire moins de 20 caractères")
+                        return 0
                 if(self.nom in self.liste_noms):
                         messagebox.showerror("erreur","Ce nom existe déjà")
                         return 0
 
                 if(self.nom == ""):
                         messagebox.showerror("erreur","Tu dois entrer un nom !")
+                        return 0
+
+                if len(self.categorie) >20:
+                        messagebox.showerror("erreur","Votre categorie doit faire moins de 20 caractères")
                         return 0
                 if(self.categorie == ""):
                         messagebox.showerror("erreur","Tu dois entrer une categorie !")
@@ -120,6 +126,10 @@ class page_creer_participant(ctk.CTkFrame):
                         if  caractere == "|":
                                 messagebox.showerror("erreur","Nom de categorie invalide, le caractère ' | ' interdits")
                                 return 
+                if self.nom.isdigit():
+                        #on vérifie si l'utilsiateur a mis au moins une lettre ou un symbole, pour ne pas qu'il y ait d'erreurs plus tard
+                        messagebox.showerror("ERREUR","Ton nom doit contenir au moins une lettre ou un symbole")
+                        return
                         
                 
                 
@@ -129,5 +139,13 @@ class page_creer_participant(ctk.CTkFrame):
                 self.nom_entree.set("")
 
                 messagebox.showinfo("Réussi", "Votre participant a bien été créé")
+                self.categories = list(set(p.categorie for p in self.controlleur.mes_participants.banqueParticipant)) # la liste des categories pour la combobox des categories
+                self.uptade_liste_categories(self)      
+
             
+
+
+
+
+
                 

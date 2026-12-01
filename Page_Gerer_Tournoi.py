@@ -102,9 +102,11 @@ class Page_Rechercher_Tournoi(ctk.CTkFrame):
     # Ouvrir le tournoi selectionne
     def ouvrir(self, tournoi):
         self.controlleur.tournoi_actuel = tournoi
+        type_participant = tournoi["typeParticipant"]
 
         self.controlleur.changer_page(
-            Page_Gerer_Tournoi
+            Page_Gerer_Tournoi,
+            type_participant=type_participant
         )
 
 
@@ -112,26 +114,38 @@ class Page_Rechercher_Tournoi(ctk.CTkFrame):
 class Page_Gerer_Tournoi(ctk.CTkFrame):
 
     # Initialiser la page de gestion
-    def __init__(self, master=None, controlleur=None):
+    def __init__(self, master=None, controlleur=None, type_participant = None):
         super().__init__(master, fg_color="white")
 
         self.controlleur = controlleur
         self.tournoi = controlleur.tournoi_actuel
 
+            #La variable pour savoir si On doit prendre des joueurs ou des équipes
+        self.type_participant = type_participant
+
+        self.participants = self.type_participants()
+
         #conserver les scores et les choix de matchs
         self.saisies=[]
 
-
         self.show_page()
+
+
+        #Fonction qui détermine quel banque de participant prendre selon 
+    def type_participants(self):
+        if (self.type_participant == "P"):
+            return self.controlleur.mes_participants.banqueParticipant
+
+        if (self.type_participant == "E"):
+            self.creation_participant = False
+            return self.controlleur.mes_equipes.banqueEquipe
 
     # Retrouver le nom d'un joueur avec son ID
     def nom_joueur(self, pid):
         if pid is None:
             return "REPOS"
 
-        banque = self.controlleur.mes_participants.banqueParticipant
-
-        for joueur in banque:
+        for joueur in self.participants:
             if int(joueur.id) == int(pid):
                 return joueur.nom
 
@@ -419,9 +433,16 @@ class Page_Gerer_Tournoi(ctk.CTkFrame):
                 combo, score_a, score_b, nom_j1, nom_j2 = saisie
                 res, s_a, s_b = self.resultats[index]
 
-                # Mettre à jour les caractéristiques des joueurs
-                self.participant_1 = self.controlleur.mes_participants.rechercherParticipantNom(nom_j1)
-                self.participant_2 = self.controlleur.mes_participants.rechercherParticipantNom(nom_j2)
+                    #si le type de participant est des participants, on va chercher les participants dans la banque de participant
+                if self.type_participant == "P":
+                        # Mettre à jour les caractéristiques des joueurs
+                    self.participant_1 = self.controlleur.mes_participants.rechercherParticipantNom(nom_j1)
+                    self.participant_2 = self.controlleur.mes_participants.rechercherParticipantNom(nom_j2)
+
+                    #si le type de participant est des équipes, on va chercher les équipes dans la banque d'équipes
+                elif self.type_participant == "E":
+                    self.participant_1 = self.controlleur.mes_equipes.rechercherEquipeNom(nom_j1)
+                    self.participant_2 = self.controlleur.mes_equipes.rechercherEquipeNom(nom_j2)
 
                 if not self.participant_1 or not self.participant_2:
                     continue
@@ -437,10 +458,11 @@ class Page_Gerer_Tournoi(ctk.CTkFrame):
                 self.participant_2.points[0] += val_b
                 self.participant_2.points[1] += val_a
 
-                # Utilisation correcte de 'res' (et non self.resultat)
+
                 if res == "A":
                     self.participant_1.fiche[0] += 1  # Victoire J1
                     self.participant_2.fiche[1] += 1  # Défaite J2
+                       
                 elif res == "B":
                     self.participant_2.fiche[0] += 1  # Victoire J2
                     self.participant_1.fiche[1] += 1  # Défaite J1
@@ -464,21 +486,29 @@ class Page_Gerer_Tournoi(ctk.CTkFrame):
                     if saisie is None:
                         continue  # Ignorer les repos
 
-                    combo, score_a, score_b, nom_j1, nom_j2 = saisie
-                    res, s_a, s_b = self.resultats[index]
+                combo, score_a, score_b, nom_j1, nom_j2 = saisie
+                res, s_a, s_b = self.resultats[index]
+                classement_final = banque.classement(self.tournoi)
+                if not classement_final.empty:
+                    gagnant_id = classement_final.iloc[0]["ID"]
+                    nom_gagnant = self.nom_joueur(gagnant_id)
+                if self.type_participant == "P":
                     self.participant_1 = self.controlleur.mes_participants.rechercherParticipantNom(nom_j1)
-                    self.participant_2 = self.controlleur.mes_participants.rechercherParticipantNom(nom_j2)
+                    self.participasnt_2 = self.controlleur.mes_participants.rechercherParticipantNom(nom_j2)
+                if self.type_participant == "E":
+                    self.participant_1 = self.controlleur.mes_equipes.rechercherEquipeNom(nom_j1)
+                    self.participant_2 = self.controlleur.mes_equipes.rechercherEquipeNom(nom_j2)
+                    equipe_gagnante = self.controlleur.mes_equipes.rechercherEquipeNom(nom_gagnant)
+                    for participant in equipe_gagnante.participants:
+                        joueur = self.controlleur.mes_participants.rechercherParticipantNom(participant)
+                        joueur.fiche[3] += 1
+                        
 
                     self.participant_1.nbTournoi += 1
                     self.participant_2.nbTournoi += 1
 
-
-
                 self.tournoi["enCours"] = False
-
-    
-
-
+                banque.sauvegarder()
 
             self.show_page()
 

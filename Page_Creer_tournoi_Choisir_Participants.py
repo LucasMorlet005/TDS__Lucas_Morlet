@@ -79,7 +79,7 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
         ).place(x=380, y=140)
 
         # Entrer le nom d'un nouveau joueur
-
+        #si ce sont des équipes, on enlève la possibilité de créer des joueurs
         if self.creation_participant:
             ctk.CTkLabel(
                 self.frame_page,

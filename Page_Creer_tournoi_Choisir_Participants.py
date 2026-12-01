@@ -8,10 +8,15 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
     # Initialiser les informations de la page
     def __init__(self, master=None, controlleur=None):
         super().__init__(master, fg_color="white")
-
+            #controleur
         self.controlleur = controlleur
-
-        self.categorie = controlleur.tournoi_en_creation["categorie"]
+            #La variable pour la categorie
+        self.categorie = self.controlleur.tournoi_en_creation["categorie"]
+            #La variable pour savoir si l'utilisateur va pouvoir créer des participants
+                #Si c'est des participants, il peut, si ce sont des équipes, il ne peut pas
+        self.creation_participant = True
+            #On charge la liste des participants selon si l'utilisateur a choisi les participants ou les équipes
+        self.participants = self.type_participants()
 
         # Liste contenant les identifiants des joueurs selectionnes
         self.selection = []
@@ -74,33 +79,44 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
         ).place(x=380, y=140)
 
         # Entrer le nom d'un nouveau joueur
-        ctk.CTkLabel(
-            self.frame_page,
-            text="Nouveau joueur :",
-            text_color="black"
-        ).place(x=25, y=220)
 
-        self.nom = ctk.CTkEntry(
-            self.frame_page,
-            width=195,
-            placeholder_text="Nom du joueur"
-        )
-        self.nom.place(x=170, y=220)
+        if self.creation_participant:
+            ctk.CTkLabel(
+                self.frame_page,
+                text="Nouveau joueur :",
+                text_color="black"
+            ).place(x=25, y=220)
 
-        ctk.CTkButton(
-            self.frame_page,
-            text="Créer",
-            width=75,
-            command=self.creer_joueur
-        ).place(x=380, y=220)
+            self.nom = ctk.CTkEntry(
+                self.frame_page,
+                width=195,
+                placeholder_text="Nom du joueur"
+            )
+            self.nom.place(x=170, y=220)
+
+            ctk.CTkButton(
+                self.frame_page,
+                text="Créer",
+                width=75,
+                command=self.creer_joueur
+            ).place(x=380, y=220)
+
+        else:
+            ctk.CTkLabel(
+                self.frame_page,
+                text="Vous ne pouvez pas créer d'équipe",
+                text_color="black"
+            ).place(x=75, y=220)
 
         # Afficher les participants selectionnes a droite
+        text = "Participants" if self.creation_participant else "Équipes"
+
         ctk.CTkLabel(
             self.frame_page,
-            text="Participants",
+            text=text,
             text_color="black",
             font=("Arial", 14, "bold")
-        ).place(x=565, y=110)
+        ).place(x=600, y=110)
 
         self.zone = ctk.CTkScrollableFrame(
             self.frame_page,
@@ -146,7 +162,7 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
     # Actualiser les joueurs disponibles selon la categorie
     def actualiser_combo(self):
         joueurs = [
-            p for p in self.controlleur.mes_participants.banqueParticipant
+            p for p in self.participants
             if str(p.categorie) == self.categorie
             and int(p.id) not in self.selection
         ]
@@ -159,13 +175,23 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
 
         valeurs = list(self.options)
 
-        self.combo.configure(
-            values=valeurs or ["Aucun joueur"]
-        )
+        if self.creation_participant:
+            self.combo.configure(
+                values=valeurs or ["Aucun joueur"]
+            )
 
-        self.combo.set(
-            valeurs[0] if valeurs else "Aucun joueur"
-        )
+            self.combo.set(
+                valeurs[0] if valeurs else "Aucun joueur"
+            )
+
+        else:  
+            self.combo.configure(
+                values=valeurs or ["Aucune équipe"]
+            )
+
+            self.combo.set(
+                valeurs[0] if valeurs else "Aucun équipe"
+            )
 
     # Ajouter le joueur selectionne dans la liste
     def ajouter(self):
@@ -180,6 +206,9 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
     def creer_joueur(self):
         nom = self.nom.get().strip()
 
+        if len(nom) >20:
+                messagebox.showerror("erreur","Votre nom doit faire moins de 20 caractères")
+                return 0
         if not nom:
             messagebox.showerror(
                 "Erreur",
@@ -187,13 +216,16 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
             )
             return
 
-
         if  nom == "Aucun joueur":
             messagebox.showerror(
                 "Erreur",
                 "Ce nom n'est pas accepté"
             )
             return
+        if nom.isdigit():
+                #on vérifie si l'utilsiateur a mis au moins une lettre ou un symbole, pour ne pas qu'il y ait d'erreurs plus tard
+                messagebox.showerror("ERREUR","Ton nom doit contenir au moins une lettre ou un symbole")
+                return
 
         banque = self.controlleur.mes_participants.banqueParticipant
 
@@ -201,7 +233,6 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
         for p in banque:
             if (
                 p.nom.casefold() == nom.casefold()
-                #and str(p.categorie) == self.categorie
             ):
                 messagebox.showerror(
                     "Erreur",
@@ -236,11 +267,9 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
         for widget in self.zone.winfo_children():
             widget.destroy()
 
-        banque = self.controlleur.mes_participants.banqueParticipant
-
         for pid in self.selection:
             joueur = next(
-                (p for p in banque if int(p.id) == pid),
+                (p for p in self.participants if int(p.id) == pid),
                 None
             )
 
@@ -270,6 +299,20 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
         self.actualiser_combo()
         self.actualiser_liste()
 
+
+        #Choisir le type de participant selon ce que l'utilisateur a choisi 
+        # On va aussi activer ou désactiver la création de joueurs selon ce que veux l'utilisateur
+
+    def type_participants(self):
+        self.type_participant = self.controlleur.tournoi_en_creation["typeParticipant"]
+        if (self.type_participant == "P"):
+            return self.controlleur.mes_participants.banqueParticipant
+
+        if (self.type_participant == "E"):
+            self.creation_participant = False
+            return self.controlleur.mes_equipes.banqueEquipe
+
+
     # Enregistrer le tournoi et generer sa premiere ronde
     def commencer(self):
         try:
@@ -282,6 +325,7 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
                 donnees["nom"],
                 donnees["categorie"],
                 self.selection,
+                self.type_participant,
                 nb_rondes
             )
 
@@ -293,7 +337,7 @@ class Page_Creer_tournoi_Choisir_Participants(ctk.CTkFrame):
 
             from Page_Gerer_Tournoi import Page_Gerer_Tournoi
 
-            self.controlleur.changer_page(Page_Gerer_Tournoi)
+            self.controlleur.changer_page(Page_Gerer_Tournoi,type_participant = self.type_participant)
 
         except ValueError as erreur:
             messagebox.showerror(

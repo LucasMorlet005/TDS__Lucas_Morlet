@@ -47,3 +47,10 @@ class Accueil(ctk.CTkFrame):
         # Bouton pour consulter les tournois enregistres
         self.button_tournois = ctk.CTkButton(self.frame_page, text="Voir les Tournois",command=lambda: self.controlleur.changer_page(Page_Rechercher_Tournoi) )
         self.button_tournois.place(relx=0.5, rely=0.75, anchor = "center")
+
+
+
+        # Bouton pour consulter les équipes
+        from Page_Gerer_Equipe import Page_Gerer_Equipe
+        self.button_gerer_equipe = ctk.CTkButton(self.frame_page, text="Gerer les équipes",command=lambda: self.controlleur.changer_page(Page_Gerer_Equipe) )
+        self.button_gerer_equipe.place(relx=0.2, rely=0.83, anchor = "center")

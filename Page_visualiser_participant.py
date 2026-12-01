@@ -33,6 +33,10 @@ class page_visualiser_participant(ctk.CTkFrame):
         self.label_titre_page = ctk.CTkLabel(self.frame_page, text = self.controlleur.participant_actuel.nom ,text_color="#00ffff", font=("Arial", 28, "bold"))
         self.label_titre_page.place(relx =0.5 ,rely =  0.13 , anchor = "center")
 
+        #Label pour son équipe
+        self.label_nom_equipe = ctk.CTkLabel(self.frame_page, text = self.controlleur.participant_actuel.equipe ,text_color="#f3c17d", font=("Arial", 28, "bold"))
+        self.label_nom_equipe.place(relx =0.5 ,rely =  0.2 , anchor = "center")
+
         #Affichage du pourcentage de victoire
         self.label_pourcent_victoire = ctk.CTkLabel(self.frame_page, text="Pourcentage\nde victoire.", text_color="#000000", font=("Arial", 18, "bold"))
         self.label_pourcent_victoire.place(relx = 0.85, rely=0.17, anchor="center")
@@ -47,7 +51,7 @@ class page_visualiser_participant(ctk.CTkFrame):
         self.cercle_victoire.place(relx=0.85, rely=0.5, anchor="center")
 
         #fiches
-        self.label_fiche = ctk.CTkLabel(self.frame_page,font=("Arial", 20, "bold") , text_color = "#000000" , text = f"Victoire : {self.controlleur.participant_actuel.fiche[0]}\n\nDéfaite : {self.controlleur.participant_actuel.fiche[1]}\n\nÉgalité : {self.controlleur.participant_actuel.fiche[2]}")
+        self.label_fiche = ctk.CTkLabel(self.frame_page,font=("Arial", 20, "bold") , text_color = "#000000" , text = f"Victoire : {self.controlleur.participant_actuel.fiche[0]}\n\nDéfaite : {self.controlleur.participant_actuel.fiche[1]}\n\nÉgalité : {self.controlleur.participant_actuel.fiche[2]}\n\nVictoire en\ntournois : {self.controlleur.participant_actuel.fiche[3]}")
         self.label_fiche.place(relx = 0.15, rely=0.35)
 
         #autre statistiques

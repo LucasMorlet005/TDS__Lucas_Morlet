@@ -2,13 +2,14 @@ import pandas as pd
 import Participant
 from Participant import Participant
 
+
 class BanqueDeParticipant :
     def __init__(self, fichier) :
         self.banqueParticipant: list[Participant] = []
 
 
         # passer les participants d'un csv à un framework
-        participantDF = pd.read_csv(fichier)
+        participantDF = pd.read_csv(fichier,keep_default_na=False)
 
         # mettre les participants comme objet Participant
         # du dataframe à la liste
@@ -16,15 +17,19 @@ class BanqueDeParticipant :
             id = row['id']
             nom = row['nom']
             categorie = row['categorie']
+            equipe = row["equipe"]
+            if equipe == "":
+                equipe = "AucuneEquipe"
             nbTournoi = row['nbTournoi']
             victoire = row['victoire']
+            victoireEquipe = row['victoireEquipe']
             defaite = row['defaite']
             nulle = row['nulle']
             pointsPour = row['pointsPour']
             pointsContre = row['pointsContre']
 
             
-            participantEnCours = Participant(id, nom, categorie,nbTournoi, victoire, defaite, nulle, pointsPour, pointsContre)
+            participantEnCours = Participant(id, nom, categorie,equipe,nbTournoi, victoire,victoireEquipe, defaite, nulle, pointsPour, pointsContre)
             print(participantEnCours)   
             self.banqueParticipant.append(participantEnCours)
             
@@ -52,7 +57,7 @@ class BanqueDeParticipant :
 
      # créer un participant
     def creerParticipant(self,id,nom,categorie,liste):
-        participantEnCours = Participant(id, nom, categorie,0, 0, 0,0, 0,0)
+        participantEnCours = Participant(id, nom, categorie,"AucuneEquipe", 0, 0,0, 0,0,0)
         print(participantEnCours.nom)
         liste.append(participantEnCours)
 

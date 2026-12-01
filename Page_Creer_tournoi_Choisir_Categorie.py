@@ -9,7 +9,9 @@ class Page_Creer_tournoi_Choisir_Categorie(ctk.CTkFrame):
     def __init__(self, master=None, controlleur=None):
         super().__init__(master, fg_color="white")
         self.controlleur = controlleur
+        self.type_participants = ctk.StringVar(value = "P")
         self.show_page()
+        
 
     # Afficher les elements de la page
     def show_page(self):
@@ -17,6 +19,7 @@ class Page_Creer_tournoi_Choisir_Categorie(ctk.CTkFrame):
             self, width=768, height=432, fg_color="white"
         )
         self.frame_page.place(x=0, y=0)
+        
 
         # Afficher le logo de l'application
         image = Image.open("images/logo.jpg")
@@ -94,6 +97,19 @@ class Page_Creer_tournoi_Choisir_Categorie(ctk.CTkFrame):
         )
         self.nouvelle.place(x=355, y=260)
 
+
+
+        #Bouton pour chosir si l'utilisiateur veut un tournois entre équipes ou entre joueurs
+        self.radio_button_participant = ctk.CTkRadioButton(self.frame_page, text="Participant",text_color="black", variable=self.type_participants, value="P")
+        self.radio_button_participant.place(relx=0.6, rely=0.85,anchor = "center")
+        self.radio_button_equipe = ctk.CTkRadioButton(self.frame_page, text="Équipe",text_color="black", variable=self.type_participants, value="E")
+        self.radio_button_equipe.place(relx=0.4, rely=0.85,anchor = "center")
+
+
+
+
+        
+
         from accueil import Accueil
 
         # Bouton pour retourner a l'accueil
@@ -140,10 +156,26 @@ class Page_Creer_tournoi_Choisir_Categorie(ctk.CTkFrame):
                 messagebox.showerror("erreur","Nom de categorie invalide, le caractère ' | ' interdits")
                 return 
 
+        if self.type_participants.get() == "":
+            messagebox.showerror("erreur","Tu dois choisir un type de particpants")
+            return 
+
+        if self.type_participants.get() == "E":
+            liste_equipe_categorie = list()
+            for equipe in self.controlleur.mes_equipes.banqueEquipe:
+                if equipe.categorie == self.categorie.get():
+                    liste_equipe_categorie.append(equipe)
+            if len(liste_equipe_categorie) < 2 :
+                messagebox.showerror("erreur","Il n'y a pas assez d'équipe\ndans cette categorie. Minimum 2")
+                return
+                
+          
+
         # Conserver les informations pour la page suivante
         self.controlleur.tournoi_en_creation = {
             "nom": nom,
-            "categorie": categorie
+            "categorie": categorie,
+            "typeParticipant": self.type_participants.get()
         }
 
         from Page_Creer_tournoi_Choisir_Participants import Page_Creer_tournoi_Choisir_Participants

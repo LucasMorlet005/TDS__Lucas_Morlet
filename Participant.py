@@ -1,17 +1,17 @@
 class Participant :
-    def __init__(self, id, nom, categorie,equipe, nbTournoi=0, victoire=0, defaite=0, nulle=0, pointsPour=0, pointsContre=0):
+    def __init__(self, id, nom, categorie,equipe, nbTournoi=0, victoire=0, victoireEquipe = 0, defaite=0, nulle=0, pointsPour=0, pointsContre=0):
         self.id = id
         self.nom = nom
         self.categorie = categorie
         self.equipe = equipe
 
-        self.nbTournoi = nbTournoi
-        self.fiche = [victoire, defaite, nulle] #victoire, défaite, égalité
-        self.points = [pointsPour, pointsContre] # points pour, point contre
+        self.nbTournoi = int(nbTournoi)
+        self.fiche = [int(float(victoire)), int(float(defaite)), int(float(nulle)), int(float(victoireEquipe))] #victoire, défaite, égalité
+        self.points = [int(float(pointsPour)), int(float(pointsContre))] # points pour, point contre
 
     def calculerDifferenciel(self) :
         # le différentiel est la différence entre les points pour et les points contre
-        return self.points[0] - self.points[1]
+        return int(self.points[0]) - int(self.points[1])
 
     def calculerPourcentageVictoire(self) :
 

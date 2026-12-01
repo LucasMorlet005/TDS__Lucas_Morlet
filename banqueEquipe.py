@@ -29,7 +29,7 @@ class BanqueEquipes :
 
 
 
-
+        #Fonction permettant de retrouver un participant avec son nom
     def rechercherEquipeNom(self,nom):
         for equipe in self.banqueEquipe:
             if nom == equipe.nom:
@@ -37,6 +37,7 @@ class BanqueEquipes :
         else:
             return None
 
+        #Fonction pour créer une nouvelle équipe
     def creerEquipe(self,id,nom,categorie,participants):
         equipe = Equipe(id,nom,categorie,participants,0,0,0,0,0,0)
         return equipe

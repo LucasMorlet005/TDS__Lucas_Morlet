@@ -489,16 +489,22 @@ class Page_Gerer_Tournoi(ctk.CTkFrame):
                 combo, score_a, score_b, nom_j1, nom_j2 = saisie
                 res, s_a, s_b = self.resultats[index]
                 classement_final = banque.classement(self.tournoi)
+
+                    #On vérifie qui a gagné
                 if not classement_final.empty:
                     gagnant_id = classement_final.iloc[0]["ID"]
                     nom_gagnant = self.nom_joueur(gagnant_id)
+                        #Si ce sont des participants, on va chercher participant1 et participant2 dans la liste des participants
                 if self.type_participant == "P":
                     self.participant_1 = self.controlleur.mes_participants.rechercherParticipantNom(nom_j1)
                     self.participasnt_2 = self.controlleur.mes_participants.rechercherParticipantNom(nom_j2)
+                    #Si ce sont des participants, on va chercher participant1 et participant2 dans la liste des équipes
                 if self.type_participant == "E":
                     self.participant_1 = self.controlleur.mes_equipes.rechercherEquipeNom(nom_j1)
                     self.participant_2 = self.controlleur.mes_equipes.rechercherEquipeNom(nom_j2)
                     equipe_gagnante = self.controlleur.mes_equipes.rechercherEquipeNom(nom_gagnant)
+
+                            #On augmente le nombre de victoire par équipe pour chaque participant dans l'équipe gagnante
                     for participant in equipe_gagnante.participants:
                         joueur = self.controlleur.mes_participants.rechercherParticipantNom(participant)
                         joueur.fiche[3] += 1
